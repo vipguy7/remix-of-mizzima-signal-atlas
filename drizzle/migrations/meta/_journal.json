@@ -8,6 +8,13 @@
       "when": 1797157245152,
       "tag": "0000_mizzima_editorial_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797157331760,
+      "tag": "0001_telegram_delivery_settings",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,13 @@
+CREATE TABLE public.integration_settings (id text PRIMARY KEY CHECK(id='telegram'), chat_id text NOT NULL DEFAULT '', enabled boolean NOT NULL DEFAULT false);
+GRANT SELECT,UPDATE ON public.integration_settings TO authenticated; GRANT ALL ON public.integration_settings TO service_role;
+ALTER TABLE public.integration_settings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY settings_read ON public.integration_settings FOR SELECT TO authenticated USING((select public.is_staff()));
+CREATE POLICY settings_update ON public.integration_settings FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+INSERT INTO public.integration_settings(id) VALUES('telegram');
+CREATE TABLE public.telegram_deliveries (article_id uuid PRIMARY KEY REFERENCES public.articles(id), user_id uuid NOT NULL, status text NOT NULL DEFAULT 'sending' CHECK(status IN ('sending','sent','failed','unknown')), message_id bigint, error text, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE ON public.telegram_deliveries TO authenticated; GRANT ALL ON public.telegram_deliveries TO service_role;
+ALTER TABLE public.telegram_deliveries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY deliveries_read ON public.telegram_deliveries FOR SELECT TO authenticated USING((select public.is_staff()));
+CREATE POLICY deliveries_insert ON public.telegram_deliveries FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()) AND ((select public.has_role((select auth.uid()),'admin')) OR (select public.has_role((select auth.uid()),'editor'))) AND EXISTS(SELECT 1 FROM public.articles WHERE id=article_id AND status='approved'));
+CREATE POLICY deliveries_update ON public.telegram_deliveries FOR UPDATE TO authenticated USING(user_id=(select auth.uid()) AND ((select public.has_role((select auth.uid()),'admin')) OR (select public.has_role((select auth.uid()),'editor')))) WITH CHECK(user_id=(select auth.uid()));
+CREATE INDEX telegram_deliveries_user_idx ON public.telegram_deliveries(user_id);

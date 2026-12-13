@@ -113,6 +113,25 @@ export type Database = {
           },
         ]
       }
+      integration_settings: {
+        Row: {
+          chat_id: string
+          enabled: boolean
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chat_id?: string
+          enabled?: boolean
+          id: string
+        }
+        Update: {
+          chat_id?: string
+          enabled?: boolean
+          id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -165,6 +184,42 @@ export type Database = {
           name?: string
         }
         Relationships: []
+      }
+      telegram_deliveries: {
+        Row: {
+          article_id: string
+          created_at: string
+          error: string | null
+          message_id: number | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          created_at?: string
+          error?: string | null
+          message_id?: number | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          article_id?: string
+          created_at?: string
+          error?: string | null
+          message_id?: number | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telegram_deliveries_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: true
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
