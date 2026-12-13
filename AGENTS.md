@@ -32,3 +32,6 @@ use the editor.
 ## Application architecture
 - Keep the Mizzima editorial layer in TanStack Start with Lovable Cloud persistence; independent intelligence services integrate through documented HTTP interfaces, not internal implementation imports.
 - Store editorial roles separately from profiles and enforce membership and mutations through database policies and authenticated server functions; new sign-ins receive no editorial privileges automatically.
+
+- Keep the public preview separate from named, authenticated newsroom pages so illustrative content never bypasses staff access.
+- Mount notifications and the single session-change listener at the root so every page gets feedback and identity transitions clear private caches.

@@ -14,4 +14,21 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(['/newsroom', '/articles', '/review', '/geography', '/sources', '/settings'])(
+    'keeps %s behind the authenticated layout', (path) => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+      const matches = router.matchRoutes(path);
+      expect(matches.map(match => match.routeId)).toContain('/_authenticated');
+      expect(matches.at(-1)?.routeId).toBe(`/_authenticated${path}`);
+    },
+  );
+
+  it.each([['/auth', '/auth'], ['/index', '/_legacy/index_']])(
+    'resolves the public %s entry point', (path, routeId) => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+      const matches = router.matchRoutes(path ?? '/');
+      expect(matches.at(-1)?.routeId).toBe(routeId);
+    },
+  );
 });
