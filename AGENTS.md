@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the Mizzima editorial layer in TanStack Start with Lovable Cloud persistence; independent intelligence services integrate through documented HTTP interfaces, not internal implementation imports.
+- Store editorial roles separately from profiles and enforce membership and mutations through database policies and authenticated server functions; new sign-ins receive no editorial privileges automatically.
